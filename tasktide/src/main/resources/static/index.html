@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskTide - Premium Task & Project Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background glowing orbs -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <!-- Auth screen -->
+    <div id="auth-section" class="auth-wrapper">
+        <div class="auth-card">
+            <div class="brand-header">
+                <div class="brand-logo">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                    </svg>
+                </div>
+                <h1 class="brand-title">TaskTide</h1>
+                <p class="brand-subtitle">Enter the gold standard of productivity</p>
+            </div>
+
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab-btn active" id="btn-login-tab">Login</button>
+                <button type="button" class="auth-tab-btn" id="btn-register-tab">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form">
+                <div class="form-group">
+                    <label class="form-label" for="login-username">Username</label>
+                    <input type="text" id="login-username" class="form-input" placeholder="Enter your username" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="login-password">Password</label>
+                    <input type="password" id="login-password" class="form-input" placeholder="••••••••" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn-gold">Sign In</button>
+            </form>
+
+            <!-- Registration Form (hidden initially) -->
+            <form id="register-form" style="display: none;">
+                <div class="form-group">
+                    <label class="form-label" for="reg-username">Username</label>
+                    <input type="text" id="reg-username" class="form-input" placeholder="johndoe" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="reg-password">Password</label>
+                    <input type="password" id="reg-password" class="form-input" placeholder="••••••••" required autocomplete="new-password">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="reg-fullname">Full Name</label>
+                    <input type="text" id="reg-fullname" class="form-input" placeholder="John Doe" required autocomplete="name">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="reg-email">Email Address</label>
+                    <input type="email" id="reg-email" class="form-input" placeholder="john@example.com" required autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="reg-age">Age</label>
+                    <input type="number" id="reg-age" class="form-input" min="18" placeholder="25" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="reg-salary">Salary (USD)</label>
+                    <input type="number" id="reg-salary" class="form-input" min="1" placeholder="50000" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="reg-role">Role</label>
+                    <select id="reg-role" class="form-select">
+                        <option value="USER">Standard User</option>
+                        <option value="ADMIN">Administrator</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-gold">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- App Screen (hidden initially) -->
+    <div id="app-section" class="app-container" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-logo">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                    </svg>
+                </div>
+                <span class="brand-title">TaskTide</span>
+            </div>
+
+            <nav class="sidebar-menu">
+                <ul>
+                    <li class="menu-item">
+                        <a class="menu-link active" data-tab="dashboard">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="7" height="9"></rect>
+                                <rect x="14" y="3" width="7" height="5"></rect>
+                                <rect x="14" y="12" width="7" height="9"></rect>
+                                <rect x="3" y="16" width="7" height="5"></rect>
+                            </svg>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a class="menu-link" data-tab="projects">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                            <span>Projects</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a class="menu-link" data-tab="tasks">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 11 12 14 22 4"></polyline>
+                                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                            </svg>
+                            <span>Tasks</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a class="menu-link" data-tab="sprints">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            <span>Sprints</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a class="menu-link" data-tab="reports">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="18" y1="20" x2="18" y2="10"></line>
+                                <line x1="12" y1="20" x2="12" y2="4"></line>
+                                <line x1="6" y1="20" x2="6" y2="14"></line>
+                            </svg>
+                            <span>Reports</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a class="menu-link" data-tab="comments">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                            <span>Comments</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a class="menu-link" data-tab="attachments">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                            </svg>
+                            <span>Attachments</span>
+                        </a>
+                    </li>
+                    <!-- Admin Only Items -->
+                    <li class="menu-item admin-only" style="display: none;">
+                        <a class="menu-link" data-tab="teams">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                            <span>Teams</span>
+                            <span class="admin-badge">Admin</span>
+                        </a>
+                    </li>
+                    <li class="menu-item admin-only" style="display: none;">
+                        <a class="menu-link" data-tab="users">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <span>Users</span>
+                            <span class="admin-badge">Admin</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-summary">
+                    <div class="user-avatar" id="profile-avatar-char">U</div>
+                    <div class="user-meta">
+                        <div class="profile-name" id="profile-name-text">Loading...</div>
+                        <div class="profile-role" id="profile-role-text">Loading...</div>
+                    </div>
+                </div>
+                <button class="btn-logout" id="btn-logout">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    <span>Sign Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content View -->
+        <main class="main-content">
+            <!-- Top bar -->
+            <header class="top-bar">
+                <div class="page-title-area">
+                    <h1 id="page-main-title">Dashboard</h1>
+                    <p id="page-subtitle">Welcome back to TaskTide</p>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <section id="dashboard-view" class="app-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Total Projects</span>
+                            <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                        </div>
+                        <div class="stat-number" id="stat-total-projects">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Total Tasks</span>
+                            <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+                        </div>
+                        <div class="stat-number" id="stat-total-tasks">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Completed Tasks</span>
+                            <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        </div>
+                        <div class="stat-number" id="stat-completed-tasks">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Pending Tasks</span>
+                            <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                        </div>
+                        <div class="stat-number" id="stat-pending-tasks">-</div>
+                    </div>
+                </div>
+
+                <div class="report-grid">
+                    <!-- Productivity Report Card -->
+                    <div class="glass-panel">
+                        <h2 class="card-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                            Productivity Report
+                        </h2>
+                        <div class="productivity-list">
+                            <div class="prod-item">
+                                <span class="prod-label">Average Completion Rate</span>
+                                <span class="prod-value" id="rep-completion-rate">-</span>
+                            </div>
+                            <div class="prod-item">
+                                <span class="prod-label">Most Active User</span>
+                                <span class="prod-value" id="rep-active-user">-</span>
+                            </div>
+                            <div class="prod-item">
+                                <span class="prod-label">Weekly Growth</span>
+                                <span class="prod-value" id="rep-weekly-growth">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Status Report Card -->
+                    <div class="glass-panel">
+                        <h2 class="card-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                            System status
+                        </h2>
+                        <div class="productivity-list">
+                            <div class="prod-item">
+                                <span class="prod-label">Service Health</span>
+                                <span class="prod-value" id="rep-service-health" style="color: var(--success);">Checking...</span>
+                            </div>
+                            <div class="prod-item">
+                                <span class="prod-label">Total Teams (Admin view)</span>
+                                <span class="prod-value" id="rep-total-teams">-</span>
+                            </div>
+                            <div class="prod-item">
+                                <span class="prod-label">Total Users (Admin view)</span>
+                                <span class="prod-value" id="rep-total-users">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects View -->
+            <section id="projects-view" class="app-section">
+                <div class="list-actions">
+                    <div class="search-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="text" placeholder="Search projects..." class="search-input" id="search-projects">
+                    </div>
+                    <button class="btn-gold" style="width: auto; padding: 10px 20px;" onclick="app.showCreateForm('project')">
+                        + Add Project
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Project Name</th>
+                                <th>Client Name</th>
+                                <th>Budget</th>
+                                <th>Status</th>
+                                <th>Start Date</th>
+                                <th>Completed</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="projects-table-body">
+                            <!-- Rows dynamically populated -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Tasks View -->
+            <section id="tasks-view" class="app-section">
+                <div class="list-actions">
+                    <div class="search-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="text" placeholder="Search tasks..." class="search-input" id="search-tasks">
+                    </div>
+                    <button class="btn-gold" style="width: auto; padding: 10px 20px;" onclick="app.showCreateForm('task')">
+                        + Add Task
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Task Name</th>
+                                <th>Project</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Due Date</th>
+                                <th>Completed</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tasks-table-body">
+                            <!-- Rows dynamically populated -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Sprints View -->
+            <section id="sprints-view" class="app-section">
+                <div class="list-actions">
+                    <div class="search-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="text" placeholder="Search sprints..." class="search-input" id="search-sprints">
+                    </div>
+                    <button class="btn-gold" style="width: auto; padding: 10px 20px;" onclick="app.showCreateForm('sprint')">
+                        + Add Sprint
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Sprint Name</th>
+                                <th>Project</th>
+                                <th>Sprint Goal</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sprints-table-body">
+                            <!-- Rows dynamically populated -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Reports View -->
+            <section id="reports-view" class="app-section">
+                <div class="reports-header-actions" style="margin-bottom: 20px; display: flex; justify-content: flex-end;">
+                    <button class="btn-gold" style="width: auto; padding: 10px 20px;" onclick="app.downloadSystemReport()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;margin-right:8px;vertical-align:middle;display:inline-block;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Download PDF Report
+                    </button>
+                </div>
+                
+                <div class="stats-grid" style="margin-bottom: 25px;">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Task Completion Rate</span>
+                            <span class="badge badge-success" id="rep-completion-rate-badge">0%</span>
+                        </div>
+                        <div class="stat-number" id="rep-task-completion-percent">-</div>
+                        <div class="progress-bar-container" style="background: rgba(255,255,255,0.05); height: 6px; border-radius: 3px; margin-top: 10px; overflow: hidden;">
+                            <div id="rep-completion-progress" style="width: 0%; background: var(--gold-primary); height: 100%; transition: width 0.6s ease;"></div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Average Task Age</span>
+                            <span class="badge badge-gold">Active</span>
+                        </div>
+                        <div class="stat-number" id="rep-avg-task-age">3.2 Days</div>
+                        <p style="font-size: 11px; color: var(--text-muted); margin-top: 5px;">Average time to complete tasks</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Sprint Objectives Met</span>
+                            <span class="badge badge-warning" id="rep-sprint-completion-badge">0%</span>
+                        </div>
+                        <div class="stat-number" id="rep-sprints-count">-</div>
+                        <div class="progress-bar-container" style="background: rgba(255,255,255,0.05); height: 6px; border-radius: 3px; margin-top: 10px; overflow: hidden;">
+                            <div id="rep-sprint-progress" style="width: 0%; background: var(--warning); height: 100%; transition: width 0.6s ease;"></div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Total Project Budget</span>
+                            <span class="badge badge-gold">USD</span>
+                        </div>
+                        <div class="stat-number" id="rep-total-budget">-</div>
+                        <p style="font-size: 11px; color: var(--text-muted); margin-top: 5px;">Sum of all project budgets</p>
+                    </div>
+                </div>
+
+                <div class="report-grid">
+                    <!-- Project Budget Chart -->
+                    <div class="glass-panel" style="display: flex; flex-direction: column;">
+                        <h2 class="card-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                            Project Budget Allocations
+                        </h2>
+                        <div id="rep-budget-chart-container" style="flex-grow: 1; display: flex; align-items: flex-end; justify-content: space-around; min-height: 200px; padding: 20px 10px 10px 10px;">
+                            <!-- Bars loaded dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Productivity Breakdown -->
+                    <div class="glass-panel">
+                        <h2 class="card-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                            Team Productivity Report
+                        </h2>
+                        <div class="productivity-list" id="rep-productivity-breakdown-list">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Comments View -->
+            <section id="comments-view" class="app-section">
+                <div class="list-actions">
+                    <div class="search-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="text" placeholder="Search comments..." class="search-input" id="search-comments">
+                    </div>
+                    <button class="btn-gold" style="width: auto; padding: 10px 20px;" onclick="app.showAddCommentModal()">
+                        + Add Comment
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Comment</th>
+                                <th>Author</th>
+                                <th>Task Name</th>
+                                <th>Created Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="comments-table-body">
+                            <!-- Rows dynamically populated -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Attachments View -->
+            <section id="attachments-view" class="app-section">
+                <div class="list-actions">
+                    <div class="search-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="text" placeholder="Search attachments..." class="search-input" id="search-attachments">
+                    </div>
+                    <button class="btn-gold" style="width: auto; padding: 10px 20px;" onclick="app.showAddAttachmentModal()">
+                        + Add Attachment
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>File Name</th>
+                                <th>Type</th>
+                                <th>Size</th>
+                                <th>Task Name</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attachments-table-body">
+                            <!-- Rows dynamically populated -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Teams View (Admin only) -->
+            <section id="teams-view" class="app-section">
+                <div class="list-actions">
+                    <div class="search-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="text" placeholder="Search teams..." class="search-input" id="search-teams">
+                    </div>
+                    <button class="btn-gold" style="width: auto; padding: 10px 20px;" onclick="app.showCreateForm('team')">
+                        + Add Team
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Team Name</th>
+                                <th>Team Lead</th>
+                                <th>Member Count</th>
+                                <th>Project Budget</th>
+                                <th>Created Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teams-table-body">
+                            <!-- Rows dynamically populated -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Users View (Admin only) -->
+            <section id="users-view" class="app-section">
+                <div class="list-actions">
+                    <div class="search-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="text" placeholder="Search users..." class="search-input" id="search-users">
+                    </div>
+                    <button class="btn-gold" style="width: auto; padding: 10px 20px;" onclick="app.showCreateForm('user')">
+                        + Add User
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>Full Name</th>
+                                <th>Email</th>
+                                <th>Age</th>
+                                <th>Salary</th>
+                                <th>Role</th>
+                                <th>Active</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body">
+                            <!-- Rows dynamically populated -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Form overlay -->
+    <div id="form-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="form-modal-title">Form</h3>
+                <button type="button" class="modal-close-btn" onclick="app.closeModal('form-modal')">&times;</button>
+            </div>
+            <form id="dynamic-form">
+                <input type="hidden" id="form-entity-type">
+                <input type="hidden" id="form-entity-id">
+                
+                <div id="form-fields-container">
+                    <!-- Fields dynamically generated based on entity type -->
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="app.closeModal('form-modal')">Cancel</button>
+                    <button type="submit" class="btn-gold" style="width: auto; padding: 10px 25px;">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Details overlay (for viewing specific entries, comments, attachments) -->
+    <div id="detail-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="detail-modal-title">Details</h3>
+                <button type="button" class="modal-close-btn" onclick="app.closeModal('detail-modal')">&times;</button>
+            </div>
+            <div id="detail-content-area">
+                <!-- Dynamically populated details metadata grid -->
+            </div>
+
+            <!-- Task Comments (Visible only when viewing a Task) -->
+            <div id="task-comments-container" class="comments-section" style="display: none;">
+                <h4 class="form-label" style="font-size: 14px; border-bottom: 1px solid rgba(212, 175, 55, 0.15); padding-bottom: 8px;">Comments</h4>
+                <div class="comments-list" id="task-comments-list">
+                    <!-- Populated comments -->
+                </div>
+                <form id="add-comment-form" class="comment-form">
+                    <input type="text" id="new-comment-text" class="form-input" placeholder="Type a comment..." required>
+                    <button type="submit" class="btn-gold" style="width: auto; padding: 10px 18px;">Post</button>
+                </form>
+            </div>
+
+            <!-- Task Attachments (Visible only when viewing a Task) -->
+            <div id="task-attachments-container" class="attachments-section" style="display: none;">
+                <h4 class="form-label" style="font-size: 14px; border-bottom: 1px solid rgba(212, 175, 55, 0.15); padding-bottom: 8px;">Attachments</h4>
+                <div class="attachments-list" id="task-attachments-list">
+                    <!-- Populated attachments -->
+                </div>
+                <form id="add-attachment-form" class="comment-form">
+                    <input type="text" id="new-attach-name" class="form-input" placeholder="File Name (e.g. spec.pdf)" required>
+                    <input type="text" id="new-attach-type" class="form-input" placeholder="Type (e.g. PDF)" required style="max-width: 100px;">
+                    <button type="submit" class="btn-gold" style="width: auto; padding: 10px 18px;">Attach</button>
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-gold" style="width: auto; padding: 10px 25px;" onclick="app.closeModal('detail-modal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
